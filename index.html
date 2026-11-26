@@ -4,102 +4,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="" type="image/x-icon">
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&" />
-
-
-    <link rel="stylesheet" href="estilos/style-index.css">
-    <link rel="stylesheet" href="estilos/media-query-index.css" />
-
-    <title>Home</title>
+    <title>Mateus Leguir — 2D Animator</title>
+    <meta name="description" content="Mateus Leguir — 2D Animator specializing in cut-out animation, rigging, cel animation, cleanup, color and storyboard. Toon Boom Harmony & TVPaint.">
+    <meta property="og:title" content="Mateus Leguir — 2D Animator">
+    <meta property="og:description" content="Cut-out animation, rigging, cleanup, color and storyboard.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mateusleguir.github.io/portfolio/">
+    <meta name="theme-color" content="#0d0f0e">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2356AA79'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%230d0f0e'%3EML%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="estilos/style.css">
 </head>
 
-<body onresize="mudouTamanho()">
-    <div class="wrapper">
+<body>
+    <!-- Filtro SVG que dá o efeito "line boil" (traço tremendo como animação desenhada à mão) -->
+    <svg class="sr-only" aria-hidden="true" width="0" height="0">
+        <filter id="boil">
+            <feTurbulence id="boil-noise" type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="4" />
+        </filter>
+    </svg>
 
-    
-    <header>
-        <h1>Mateus Leguir</h1>
-        <div class="decorative-line"></div>
-        <h3>2D Animator</h3>
+    <a class="skip-link" href="#reel">Skip to reel</a>
 
-        <span id="burguer" class="material-symbols-outlined" onclick="clickMenu()">menu</span>
+    <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label="Mateus Leguir — home">
+            <span class="brand-mark">ML</span>
+            <span class="brand-name">Mateus Leguir</span>
+        </a>
 
-        <menu id="itens">
-            <nav>
-                <ul>
-                    <li><a href="index.html" target="_self">Home</a></li>
-                    <li><a href="about.html" target="_self">About</a></li>
-                </ul>         
-            </nav>
-        </menu>
-        
-    </header>
-    <main>
-        <article>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span>
+            <span class="sr-only">Menu</span>
+        </button>
 
-        <h2>Cut-out Reel</h2>
-        <div class="video">
-            <iframe src="https://player.vimeo.com/video/1035302577?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
-            width="1920" height="1080" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-            title="Demo Reel 2024 Cut-out"></iframe>
-        </div>
-        <script 
-             src="https://player.vimeo.com/api/player.js">
-        </script>
-
-        </aside>
-
-        <aside class="social_media">
-            
-            <ul class="centered no-markers">
-                <li><a href="https://www.linkedin.com/in/mateusleguir/" target="_blank" rel="noopener noreferrer"><img
-                            src="imagens/linkedin.png" alt="Linkedin" type="image/png"></a></li>
-
-                <li><a href="https://www.youtube.com/@mateusleguir" target="_blank" rel="noopener noreferrer"><img
-                            src="imagens/youtube.png" alt="Youtube" type="image/png"></a></li>
-
-                <li><a href="https://www.instagram.com/mateus_leguir/" target="_blank" rel="noopener noreferrer"><img
-                            src="imagens/instagram.png" alt="Instagram" type="image/png"></a></li>
-
-                <li><a href="https://www.behance.net/mateusleguir" target="_blank" rel="noopener noreferrer"><img
-                            src="imagens/behance.png" alt="Behance"></a></li>
-
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="#reel">Reel</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
             </ul>
-        </aside>
-    </article>
+        </nav>
+    </header>
 
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="onion-skin" aria-hidden="true">
+                <span class="ghost ghost-3"></span>
+                <span class="ghost ghost-2"></span>
+                <span class="ghost ghost-1"></span>
+                <span class="ball"></span>
+            </div>
+
+            <p class="eyebrow"><span class="rec-dot"></span> Available for freelance &amp; studio work</p>
+
+            <h1 class="hero-title">
+                <span class="hand boil">Mateus Leguir</span>
+                <span class="hero-role">2D Animator</span>
+            </h1>
+
+            <p class="hero-lead">
+                Cut-out animation, rigging, cel animation, cleanup &amp; color —
+                bringing characters to life frame by frame in <strong>Toon Boom Harmony</strong> and <strong>TVPaint</strong>.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#reel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    Watch the reel
+                </a>
+                <a class="btn btn-ghost" href="mailto:mateusleguir@gmail.com">mateusleguir@gmail.com</a>
+            </div>
+
+            <div class="timeline-bar" aria-hidden="true">
+                <div class="timeline-ticks"></div>
+                <div class="playhead"><span id="frame-counter">001</span></div>
+            </div>
+        </section>
+
+        <!-- REEL -->
+        <section class="section" id="reel">
+            <header class="section-head">
+                <span class="frame-tag">SC 01</span>
+                <h2>Cut-out Reel <span class="muted">2024</span></h2>
+            </header>
+
+            <div class="film">
+                <div class="sprockets" aria-hidden="true"></div>
+                <div class="video">
+                    <iframe src="https://player.vimeo.com/video/1035302577?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;dnt=1"
+                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+                        title="Cut-out Animation Reel 2024 — Mateus Leguir" loading="lazy"></iframe>
+                </div>
+                <div class="sprockets" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <header class="section-head">
+                <span class="frame-tag">SC 02</span>
+                <h2>What I do</h2>
+            </header>
+
+            <ul class="skills-grid">
+                <li class="skill-card">
+                    <span class="skill-num">01</span>
+                    <h3>Cut-out Animation</h3>
+                    <p>Expressive character performance with rigged puppets — timing, spacing and acting.</p>
+                </li>
+                <li class="skill-card">
+                    <span class="skill-num">02</span>
+                    <h3>Rigging</h3>
+                    <p>Clean, animator-friendly rigs with deformers, pegs and swappable drawings.</p>
+                </li>
+                <li class="skill-card">
+                    <span class="skill-num">03</span>
+                    <h3>Cel Animation</h3>
+                    <p>Traditional frame-by-frame animation, from keys to in-betweens.</p>
+                </li>
+                <li class="skill-card">
+                    <span class="skill-num">04</span>
+                    <h3>Cleanup &amp; Color</h3>
+                    <p>On-model line work and consistent color across shots and sequences.</p>
+                </li>
+                <li class="skill-card">
+                    <span class="skill-num">05</span>
+                    <h3>Storyboard</h3>
+                    <p>Translating scripts into clear visual storytelling for animated sequences.</p>
+                </li>
+                <li class="skill-card skill-tools">
+                    <span class="skill-num">⌘</span>
+                    <h3>Tools</h3>
+                    <ul class="chips">
+                        <li>Toon Boom Harmony</li>
+                        <li>TVPaint</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section" id="experience">
+            <header class="section-head">
+                <span class="frame-tag">SC 03</span>
+                <h2>Experience</h2>
+            </header>
+
+            <ol class="xsheet">
+                <li class="xsheet-row">
+                    <div class="xs-date">Jun 2025 — Now</div>
+                    <div class="xs-body">
+                        <h3>Storyboard Artist</h3>
+                        <a class="xs-company" href="https://www.linkedin.com/company/epipheo" target="_blank" rel="noopener noreferrer">Epipheo ↗</a>
+                        <p>Developing storyboards for animated sequences, translating scripts into clear visual storytelling.</p>
+                    </div>
+                </li>
+                <li class="xsheet-row">
+                    <div class="xs-date">Jan 2025 — Mar 2025</div>
+                    <div class="xs-body">
+                        <h3>Cleanup &amp; Color Artist</h3>
+                        <a class="xs-company" href="https://www.linkedin.com/company/ferr-animation" target="_blank" rel="noopener noreferrer">Ferr Animation ↗</a>
+                        <p>Contributed to the animated trailer for
+                            <a href="https://store.steampowered.com/app/3387720/Wyld_Land/" target="_blank" rel="noopener noreferrer">Wyld Land</a>,
+                            a 2D bullet hell MMO inspired by Enter the Gungeon, Archvale, Nuclear Throne and Realm of the Mad God.</p>
+                    </div>
+                </li>
+                <li class="xsheet-row">
+                    <div class="xs-date">Oct 2023 — Oct 2024<br>Jul 2025 — Sep 2025</div>
+                    <div class="xs-body">
+                        <h3>Cleanup &amp; Color Artist</h3>
+                        <a class="xs-company" href="https://www.linkedin.com/company/openeyedash" target="_blank" rel="noopener noreferrer">OpenEye Dash ↗</a>
+                        <p>Worked on
+                            <a href="https://www.youtube.com/watch?v=HMMQGR8vkQI" target="_blank" rel="noopener noreferrer">Quest Paralela</a>,
+                            the journey of two friends packed with references to the games that marked an era and the hero's journey.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact" id="contact">
+            <span class="frame-tag">END</span>
+            <h2 class="contact-title">Let's animate<br><span class="hand boil">something together.</span></h2>
+            <a class="btn btn-primary btn-lg" href="mailto:mateusleguir@gmail.com">mateusleguir@gmail.com</a>
+
+            <ul class="socials">
+                <li><a href="https://www.linkedin.com/in/mateusleguir/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>
+                    <span>LinkedIn</span></a></li>
+                <li><a href="https://www.youtube.com/@mateusleguir" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg>
+                    <span>YouTube</span></a></li>
+                <li><a href="https://www.instagram.com/mateus_leguir/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.13 15.58 2.12 15.2 2.12 12s0-3.58.07-4.85C2.34 3.92 3.86 2.38 7.1 2.23 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.57a3.37 3.37 0 1 1 0-6.74 3.37 3.37 0 0 1 0 6.74zm5.4-9.98a1.22 1.22 0 1 0 0 2.44 1.22 1.22 0 0 0 0-2.44z"/></svg>
+                    <span>Instagram</span></a></li>
+                <li><a href="https://www.behance.net/mateusleguir" target="_blank" rel="noopener noreferrer" aria-label="Behance">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 11.3c.9-.43 1.36-1.08 1.36-2 0-1.8-1.35-2.3-2.9-2.3H2v10h4.8c1.8 0 3.5-.87 3.5-2.9 0-1.25-.6-2.17-1.8-2.8zM4.2 8.7h2.04c.78 0 1.5.22 1.5 1.13 0 .84-.55 1.18-1.32 1.18H4.2zm2.32 6.6H4.2v-2.7h2.37c.96 0 1.57.4 1.57 1.41 0 1-.73 1.29-1.62 1.29zM20.2 8.1h-5V6.9h5zm1.3 5.5c0-2.15-1.25-3.93-3.52-3.93-2.2 0-3.7 1.66-3.7 3.83 0 2.25 1.42 3.8 3.7 3.8 1.73 0 2.85-.78 3.39-2.44h-1.76c-.19.62-.97.94-1.57.94-1.16 0-1.77-.68-1.77-1.83h5.22l.01-.37zm-5.22-.87c.06-.94.69-1.53 1.63-1.53.98 0 1.48.58 1.56 1.53z"/></svg>
+                    <span>Behance</span></a></li>
+            </ul>
+        </section>
     </main>
-    <script>
-        // Para controlar a posição do menu ao mudar de tamanho de tela
-        function mudouTamanho() {
-            
-            if (window.innerWidth >=768) {
-                itens.style.display = "flex";
-                itens.style.justifyContent = "center"; // Centraliza horizontalmente
-            } else {
-                itens.style.display = "none";
-            }
-        }
-        // Para controlar o abrir e fechar do menu hamburguinho
-        function clickMenu() {
-            
-            if (itens.style.display =="flex") {
-                itens.style.display ="none";
-            } else {
-                itens.style.display ="flex";
-                itens.style.justifyContent = "center"; // Centraliza o menu ao ser exibido
-            }
-        }
-    </script>
-    <footer>
-        <p>Made by <a href="https://github.com/mateusleguir?preview=true" target="_blank" rel="noopener noreferrer">M L S</a></p>
 
+    <footer class="site-footer">
+        <p>© <span id="year">2026</span> Mateus Leguir</p>
+        <p>Made by <a href="https://github.com/mateusleguir" target="_blank" rel="noopener noreferrer">M L S</a></p>
+        <a href="#top" class="to-top" aria-label="Back to top">↑</a>
     </footer>
-    
-</div>
 
+    <script src="scripts/main.js"></script>
 </body>
 
 </html>
